@@ -1,0 +1,45 @@
+{% macro render_field(field) %}
+    {{ field.label }} {{ field }}
+    {% for message in field.errors %}
+        <p class="error-message">{{ message }}</p>
+    {% endfor %}
+{% endmacro -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="static/main.css">
+</head>
+<body>
+<h2>Calories Calculation Form</h2>
+<p>Fill in the form and click the button to know how many calories you need!</p>
+<form action="/calculate-calories" method="post">
+    <p>Let's get some info about you first.</p>
+    {{ render_field(caloriesform.weight) }}
+    <br>
+    {{ render_field(caloriesform.height) }}
+    <br>
+    {{ render_field(caloriesform.age) }}
+    <br>
+    <hr>
+    <p>Today's weather counts too. <br> Tell us where you are so we include today's temperature into the calculations.</p>
+    {{ render_field(caloriesform.city) }}
+    <br>
+    {{ render_field(caloriesform.country_code) }}
+    <br>
+    {% if error %}
+        <p class="error-message">
+            {{error}}
+        </p>
+    {% endif %}
+
+    <br>
+    {{caloriesform.button}}
+    <br>
+    {% if calories is defined %}
+    <h3>You need {{calories}} calories (kcal) today</h3>
+    {% endif %}
+</form>
+</body>
+</html>

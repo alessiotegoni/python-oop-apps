@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="static/main.css" />
+</head>
+<body>
+    {% for name, pay in flatmates_pays %}
+    <div>
+        <span>{{name}} </span>
+        <span>{{pay}}</span>
+    </div>
+    {% endfor %}
+</body>
+</html>

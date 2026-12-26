@@ -1,0 +1,30 @@
+[project]
+name = "sunnyday-tegoni"
+version = "0.1.0"
+description = "Simple weather forecasts from the OpenWeatherMap API"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Alessio Tegoni" }]
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31"]
+keywords = ["weather", "forecast", "openweather"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Typing :: Typed",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "sunnyday"
+
+[[tool.uv.index]]
+name = "testpypi"
+url = "https://test.pypi.org/simple/"
+publish-url = "https://test.pypi.org/legacy/"
+explicit = true

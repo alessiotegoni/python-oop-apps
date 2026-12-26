@@ -1,0 +1,68 @@
+{# Single markup for a flatmate block, shared by the server-rendered entries and
+the JS template, so added flatmates look identical to the mandatory ones. -#} {%
+macro flatmate_fieldset(flatmate_form, removable) %}
+<fieldset class="flatmate">
+  <legend>Flatmate</legend>
+  {{ flatmate_form.name.label }} {{ flatmate_form.name }}
+  <br />
+  {{ flatmate_form.days_in_house.label }} {{ flatmate_form.days_in_house }} {%
+  if removable %}
+  <button type="button" class="remove-flatmate">Remove</button>
+  {% endif %}
+</fieldset>
+{% endmacro -%}
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bill Form</title>
+    <link rel="stylesheet" href="static/main.css" />
+  </head>
+  <body>
+    <h2>The Bill Form</h2>
+    <p>Fill in the form and click the button to get the results</p>
+    <form action="/bill-results" method="post">
+      {{bill_form.amount.label}} {{bill_form.amount}}
+      <br />
+      {{bill_form.period.label}} {{bill_form.period}}
+      <hr />
+      <div
+        id="flatmates"
+        data-next-index="{{ bill_form.flatmates.last_index + 1 }}"
+      >
+        {% for flatmate in bill_form.flatmates %} {{
+        flatmate_fieldset(flatmate.form, removable=loop.index >
+        bill_form.flatmates.min_entries) }} {% endfor %}
+      </div>
+
+      <template id="flatmate-template">
+        {{ flatmate_fieldset(flatmate_template, removable=true) }}
+      </template>
+
+      <button type="button" id="add-flatmate">Add flatmate</button>
+      {{ bill_form.button }}
+    </form>
+    <script>
+      const flatmatesContainer = document.getElementById("flatmates");
+      const flatmateTemplate = document.getElementById("flatmate-template");
+      // Never reused after a removal: two blocks with the same index would merge their data on submit.
+      let nextFlatmateIndex = Number(flatmatesContainer.dataset.nextIndex);
+
+      document.getElementById("add-flatmate").addEventListener("click", () => {
+        const flatmateHtml = flatmateTemplate.innerHTML.replaceAll(
+          "__INDEX__",
+          nextFlatmateIndex,
+        );
+        flatmatesContainer.insertAdjacentHTML("beforeend", flatmateHtml);
+        nextFlatmateIndex++;
+      });
+
+      // Event delegation: remove buttons are created after page load, so the listener lives on the container.
+      flatmatesContainer.addEventListener("click", (event) => {
+        const removeButton = event.target.closest(".remove-flatmate");
+        removeButton?.closest(".flatmate").remove();
+      });
+    </script>
+  </body>
+</html>

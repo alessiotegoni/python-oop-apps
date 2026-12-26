@@ -1,0 +1,29 @@
+[project]
+name = "app-6-project-calorie-webapp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "certifi>=2026.7.22",
+    "chardet>=7.6.0",
+    "click>=8.5.0",
+    "cssselect>=1.5.0",
+    "dotenv>=0.9.9",
+    "flask>=3.1.3",
+    "idna>=3.20",
+    "itsdangerous>=2.2.0",
+    "jinja2>=3.1.6",
+    "markupsafe>=3.0.3",
+    "parsel>=1.12.0",
+    "pyyaml>=6.0.3",
+    "requests>=2.34.2",
+    "selectorlib>=0.16.0",
+    "six>=1.17.0",
+    "trafaret>=2.0.2",
+    "urllib3>=2.8.0",
+    "w3lib>=2.4.1",
+    "werkzeug>=3.1.8",
+    "wtforms>=3.2.2",
+]
+

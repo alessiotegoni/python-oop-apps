@@ -1,0 +1,9 @@
+[project]
+name = "app-8-cinema-ticket-booking"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fpdf2>=2.8.9",
+]
